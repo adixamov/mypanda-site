@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>mushuk bilan tabrik</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin: 20px 0 10px;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin: 0 0 30px;
+    color: #555;
+  }
+
+  /* Panda rasmi */
+  #panda {
+    width: 200px;
+    height: 200px;
+    background-image: url('images (1).jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  /* Konfetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #fff;
+    opacity: 0.8;
+    top: 0;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Salom oy popu qandesan</h1>
+<div id="panda"></div>
+<p>Jgar qandaysan yaxshiyam borsan ozi bitta qiz bola ortog'im bor u yam yo bobketmasin yozib tur va rasm vidyolar tashabtur</p>
+
+<script>
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+    const size = 5 + Math.random() * 10;
+    confetti.style.width = confetti.style.height = size + 'px';
+    confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+    confetti.style.animationDelay = (Math.random() * 5) + 's';
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 8000);
+  }
+
+  setInterval(createConfetti, 100);
+</script>
+
+</body>
+</html>
+
